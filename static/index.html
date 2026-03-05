@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>文件服务器 - 主页</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Arial, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        h1 { color: #667eea; }
+        .nav-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .nav-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+            text-decoration: none;
+            display: block;
+        }
+        .nav-card:hover { transform: translateY(-10px); }
+        .nav-card h2 { font-size: 2em; margin-bottom: 15px; }
+        .logout-btn {
+            padding: 10px 20px;
+            background: #f56565;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📁 文件服务器</h1>
+            <a href="/logout" class="logout-btn">登出</a>
+        </div>
+        
+        <div class="nav-cards">
+            <a href="/upload" class="nav-card">
+                <h2>📤</h2>
+                <h2>上传文件</h2>
+                <p>拖拽或选择文件上传</p>
+            </a>
+            
+            <a href="/files" class="nav-card">
+                <h2>📂</h2>
+                <h2>文件管理</h2>
+                <p>浏览、预览、下载文件</p>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

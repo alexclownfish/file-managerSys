@@ -1,0 +1,25 @@
+﻿# Binaries
+*.exe
+main
+
+# User data
+users.json
+uploads/
+
+# Go
+go.sum
+
+# Backup files
+*.backup
+*-backup.*
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

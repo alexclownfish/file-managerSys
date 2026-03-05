@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CloudDrive - 云存储</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cover{text-align:center;color:#fff;transition:all .5s}
+.cover.hide{opacity:0;transform:scale(0.8);pointer-events:none}
+.logo-big{font-size:8em;margin-bottom:20px;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.title{font-size:3em;font-weight:700;margin-bottom:10px;letter-spacing:2px}
+.subtitle{font-size:1.2em;opacity:.9;margin-bottom:40px}
+.secret-btn{background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.5);color:#fff;padding:15px 40px;font-size:1.1em;border-radius:50px;cursor:pointer;transition:all .3s;backdrop-filter:blur(10px)}
+.secret-btn:hover{background:rgba(255,255,255,.3);transform:scale(1.05);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.login-box{position:absolute;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-radius:20px;padding:40px;max-width:400px;width:90%;opacity:0;transform:scale(0.8);pointer-events:none;transition:all .5s;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.login-box.show{opacity:1;transform:scale(1);pointer-events:all}
+.login-box h2{color:#667eea;margin-bottom:30px;text-align:center}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;margin-bottom:8px;color:#333;font-weight:500}
+.form-group input{width:100%;padding:12px 15px;border:2px solid #e0e0e0;border-radius:10px;font-size:16px;transition:border .3s}
+.form-group input:focus{outline:none;border-color:#667eea}
+.btn-login{width:100%;padding:14px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:600;cursor:pointer;transition:transform .2s;box-shadow:0 4px 15px rgba(102,126,234,.4)}
+.btn-login:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(102,126,234,.6)}
+.back-btn{margin-top:15px;text-align:center;color:#667eea;cursor:pointer;font-size:14px}
+.back-btn:hover{text-decoration:underline}
+.error{color:#f56565;font-size:14px;margin-top:10px;text-align:center}
+</style>
+</head>
+<body>
+<div class="cover" id="cover">
+<div class="logo-big">☁️</div>
+<div class="title">CloudDrive</div>
+<div class="subtitle">企业级云存储解决方案</div>
+<button class="secret-btn" onclick="showLogin()">立即开始</button>
+</div>
+<div class="login-box" id="loginBox">
+<h2>☁️ CloudDrive</h2>
+<form onsubmit="login(event)">
+<div class="form-group">
+<label>用户名</label>
+<input type="text" id="username" required>
+</div>
+<div class="form-group">
+<label>密码</label>
+<input type="password" id="password" required>
+</div>
+<button type="submit" class="btn-login">登录</button>
+<div class="error" id="error"></div>
+</form>
+<div class="back-btn" onclick="hideLogin()">← 返回</div>
+</div>
+<script>
+function showLogin(){document.getElementById('cover').classList.add('hide');setTimeout(()=>{document.getElementById('loginBox').classList.add('show');},300);}
+function hideLogin(){document.getElementById('loginBox').classList.remove('show');setTimeout(()=>{document.getElementById('cover').classList.remove('hide');},300);}
+async function login(e){e.preventDefault();const username=document.getElementById('username').value;const password=document.getElementById('password').value;const res=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,password})});const data=await res.json();if(data.status==='success'){window.location.href='/files';}else{document.getElementById('error').textContent=data.message||'登录失败';}}
+</script>
+</body>
+</html>

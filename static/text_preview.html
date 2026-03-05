@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>文本预览</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Consolas', 'Monaco', monospace;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #252526;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .header {
+            background: #333;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .filename { font-size: 1.2em; color: #fff; }
+        .btn {
+            padding: 8px 15px;
+            background: #0e639c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .btn:hover { background: #1177bb; }
+        .code-container {
+            display: flex;
+            overflow-x: auto;
+        }
+        .line-numbers {
+            background: #1e1e1e;
+            padding: 20px 10px;
+            text-align: right;
+            color: #858585;
+            user-select: none;
+            border-right: 1px solid #444;
+            min-width: 50px;
+        }
+        .line-numbers div {
+            line-height: 1.6;
+            font-size: 14px;
+        }
+        pre {
+            margin: 0;
+            padding: 20px;
+            flex: 1;
+        }
+        code {
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="filename" id="filename">加载中...</div>
+            <a href="/files" class="btn">返回文件列表</a>
+        </div>
+        <div class="code-container">
+            <div class="line-numbers" id="lineNumbers"></div>
+            <pre><code id="content" class="language-plaintext">加载中...</code></pre>
+        </div>
+    </div>
+    
+    <script>
+        const filename = decodeURIComponent(window.location.pathname.split('/text_preview/')[1]);
+        document.getElementById('filename').textContent = filename;
+        
+        fetch(`/preview/${encodeURIComponent(filename)}`)
+            .then(response => response.arrayBuffer())
+            .then(buffer => {
+                // 尝试多种编码
+                let text;
+                try {
+                    // 先尝试UTF-8
+                    text = new TextDecoder('utf-8', {fatal: true}).decode(buffer);
+                } catch (e) {
+                    try {
+                        // 尝试GBK
+                        text = new TextDecoder('gbk').decode(buffer);
+                    } catch (e2) {
+                        // 最后尝试GB2312
+                        text = new TextDecoder('gb2312').decode(buffer);
+                    }
+                }
+                
+                const codeEl = document.getElementById('content');
+                const lineNumbersEl = document.getElementById('lineNumbers');
+                const ext = filename.split('.').pop().toLowerCase();
+                
+                // 设置语言类
+                const langMap = {
+                    'py': 'python', 'js': 'javascript', 'html': 'html',
+                    'css': 'css', 'json': 'json', 'xml': 'xml',
+                    'md': 'markdown', 'sh': 'bash', 'sql': 'sql',
+                    'java': 'java', 'cpp': 'cpp', 'c': 'c', 'go': 'go'
+                };
+                codeEl.className = `language-${langMap[ext] || 'plaintext'}`;
+                
+                // 设置代码内容
+                codeEl.textContent = text;
+                
+                // 生成行号
+                const lines = text.split('\n');
+                lineNumbersEl.innerHTML = lines.map((_, i) => 
+                    `<div>${i + 1}</div>`
+                ).join('');
+                
+                // 高亮代码
+                hljs.highlightElement(codeEl);
+            })
+            .catch(error => {
+                document.getElementById('content').textContent = '加载失败: ' + error;
+            });
+    </script>
+</body>
+</html>
